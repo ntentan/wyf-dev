@@ -39,3 +39,12 @@ fz-sidebar[slot="sidebar"] {
     text-align: right;
   }
 }
+
+.wyf-horz-card-menu {
+  fz-card {
+    min-width: 300px;
+  }
+  fz-card [slot="image"] {
+    font-size: 64px
+  }
+}
