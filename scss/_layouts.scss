@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "../../../ekowabaka/ui/sass/colors";
+
 body {
   margin: 0
 }
@@ -41,10 +44,30 @@ fz-sidebar[slot="sidebar"] {
 }
 
 .wyf-horz-card-menu {
+
   fz-card {
+    text-align: left;
     min-width: 300px;
+
+    cursor: pointer;
+
+    &:hover {
+      --card-background-color: #{color.adjust(colors.$light-green, $lightness: 15%)}; // or any CSS color, e.g. #f4f7f5
+      --card-border-color: #{colors.$green};
+      --card-title-color: #1a1a1a;
+      --card-body-color: #4a4a4a; // also colors the icon and body text
+    }
   }
+
+  fz-card[image-position="left"] {
+    --card-image-width: calc(64px + var(--card-padding, 1.25em));
+    --card-image-height: calc(64px + 2 * var(--card-padding, 1.25em));
+  }
+
   fz-card [slot="image"] {
-    font-size: 64px
+    width: 64px;
+    height: 64px;
+    font-size: 64px;
+    line-height: 1;
   }
 }
